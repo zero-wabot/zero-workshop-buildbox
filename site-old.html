@@ -1,0 +1,810 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ZERO - متجر ملابس</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg:#0b0f1a;
+    --card:#121b2e;
+    --border:#22304d;
+    --text:#e9efff;
+    --text-sec:#a3b3d0;
+    --accent:#6c5cff;
+    --accent2:#2f7bff;
+    --shadow:rgba(0,0,0,.4);
+}
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+body{
+    background:var(--bg);
+    color:var(--text);
+    font-family:'Cairo',sans-serif;
+    line-height:1.6;
+}
+a{color:inherit;text-decoration:none;}
+img{max-width:100%;display:block;}
+/* ==== Layout ==== */
+.container{
+    width:90%;
+    max-width:1200px;
+    margin:auto;
+    padding:2rem 0;
+}
+.reveal{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .6s ease,transform .6s ease;
+}
+.reveal.in{
+    opacity:1;
+    transform:none;
+}
+
+/* ==== Header ==== */
+.site-header{
+    position:sticky;
+    top:0;
+    backdrop-filter:blur(14px);
+    background:rgba(11,15,26,.72);
+    border-bottom:1px solid var(--border);
+    z-index:10;
+}
+.site-header .container{
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    padding:1rem 0;
+}
+.site-header .logo{
+    font-weight:900;
+    font-size:clamp(1.2rem,3vw,2rem);
+    color:var(--accent);
+}
+.site-header nav a{
+    margin:0 .8rem;
+    font-weight:600;
+    font-size:clamp(0.9rem,2vw,1rem);
+    color:var(--text-sec);
+    transition:color .3s;
+}
+.site-header nav a:hover{
+    color:var(--accent);
+}
+
+/* ==== Hero ==== */
+.hero{
+    position:relative;
+    overflow:hidden;
+    padding:8rem 0 6rem;
+    text-align:center;
+}
+.hero::before{
+    content:"";
+    position:absolute;
+    inset:0;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    opacity:.12;
+}
+.hero-title{
+    font-weight:900;
+    font-size:clamp(2.5rem,8vw,4.5rem);
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;
+    -webkit-text-fill-color:transparent;
+    margin-bottom:.5rem;
+}
+.hero-sub{
+    font-size:clamp(1rem,2.5vw,1.4rem);
+    margin-bottom:2rem;
+    color:var(--text-sec);
+}
+.hero-actions{
+    display:flex;
+    gap:1rem;
+    justify-content:center;
+    flex-wrap:wrap;
+}
+.btn{
+    display:inline-block;
+    padding:.8rem 1.5rem;
+    border-radius:0.5rem;
+    font-weight:600;
+    font-size:clamp(0.9rem,2vw,1rem);
+    transition:all .3s ease;
+    cursor:pointer;
+}
+.btn-primary{
+    background:var(--accent);
+    color:#fff;
+}
+.btn-primary:hover{
+    background:var(--accent2);
+}
+.btn-ghost{
+    border:2px solid var(--accent);
+    color:var(--accent);
+    background:transparent;
+}
+.btn-ghost:hover{
+    background:var(--accent);
+    color:#fff;
+}
+.hero-visual{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+}
+.blob{
+    position:absolute;
+    width:30rem;
+    height:30rem;
+    background:radial-gradient(circle at 30% 30%,var(--accent),var(--accent2));
+    opacity:.15;
+    border-radius:50%;
+    animation:float 12s infinite ease-in-out;
+    top:20%;
+    left:15%;
+}
+@keyframes float{
+    0%,100%{transform:translate(0,0) scale(1);}
+    50%{transform:translate(20px,-20px) scale(1.1);}
+}
+
+/* ==== Cards ==== */
+.cards{
+    display:grid;
+    gap:1.5rem;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:0.8rem;
+    padding:1.5rem;
+    transition:transform .3s,box-shadow .3s;
+    position:relative;
+}
+.card:hover{
+    transform:translateY(-8px);
+    box-shadow:0 12px 24px var(--shadow);
+}
+.card .tag{
+    position:absolute;
+    top:.8rem;
+    right:.8rem;
+    background:var(--accent);
+    color:#fff;
+    font-size:.75rem;
+    padding:.2rem .5rem;
+    border-radius:0.4rem;
+}
+
+/* ==== Chips ==== */
+.chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:.5rem;
+    list-style:none;
+    padding:0;
+    margin:.5rem 0;
+}
+.chip{
+    background:var(--border);
+    color:var(--text-sec);
+    padding:.4rem .8rem;
+    border-radius:0.4rem;
+    font-size:clamp(0.75rem,1.5vw,0.9rem);
+}
+
+/* ==== Contact ==== */
+.contact-grid{
+    display:grid;
+    gap:1.5rem;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+}
+.contact-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:0.8rem;
+    padding:1.5rem;
+    text-align:center;
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    gap:.8rem;
+    transition:transform .3s,box-shadow .3s;
+}
+.contact-card:hover{
+    transform:translateY(-6px);
+    box-shadow:0 8px 20px var(--shadow);
+}
+.contact-card svg{
+    width:2.5rem;
+    height:2.5rem;
+    fill:var(--accent);
+}
+.contact-card p{
+    font-size:clamp(0.9rem,2vw,1rem);
+    color:var(--text-sec);
+}
+
+/* ==== Footer ==== */
+footer{
+    text-align:center;
+    padding:2rem 0;
+    font-size:clamp(0.85rem,1.5vw,0.95rem);
+    color:var(--text-sec);
+    border-top:1px solid var(--border);
+}
+</style>
+<style id="zero-design">
+:root{--zbg:#0b0f1a;--zcard:#121b2e;--zline:#22304d;--ztext:#e9efff;--zmuted:#a3b3d0;--zacc:#6c5cff;--zacc2:#2f7bff;--zr:18px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--zbg)!important;color:var(--ztext)!important;font-family:'Cairo','Segoe UI',system-ui,-apple-system,Arial,sans-serif!important;line-height:1.85;margin:0;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(620px 420px at 12% 0%,rgba(108,92,255,.20),transparent 62%),radial-gradient(720px 520px at 88% 8%,rgba(47,123,255,.16),transparent 62%);pointer-events:none;z-index:0}
+body>*{position:relative;z-index:1}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em;font-weight:900}
+h1{font-size:clamp(2rem,5.5vw,3.6rem)}
+h2{font-size:clamp(1.45rem,3.4vw,2.2rem)}
+p{color:var(--zmuted);margin:0 0 1em}
+a{color:inherit}
+header,header.site-header,body>header{position:sticky!important;top:0;z-index:60;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,15,26,.72)!important;border-bottom:1px solid var(--zline)}
+header .nav,header nav,header ul{display:flex;gap:18px;align-items:center;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:clamp(56px,9vw,118px) 20px clamp(48px,7vw,90px);max-width:1100px;margin:0 auto}
+.hero h1,.hero-title{background:linear-gradient(100deg,#ffffff 8%,#b9a8ff 45%,#6fb0ff 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero p,.hero-sub{max-width:56ch;margin:0;font-size:clamp(1rem,2.2vw,1.2rem)}
+.hero-actions,.hero-buttons,.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.hero-visual{position:relative;width:min(520px,92%);height:220px;margin-top:16px;border-radius:26px;overflow:hidden;border:1px solid var(--zline);background:radial-gradient(400px 200px at 30% 20%,rgba(108,92,255,.35),transparent 70%),radial-gradient(420px 220px at 75% 80%,rgba(47,123,255,.30),transparent 70%),#0d1526}
+.hero-visual::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:34px 34px}
+.blob{position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(30px);background:linear-gradient(140deg,var(--zacc),var(--zacc2));top:22px;left:44px;animation:zfloat 7s ease-in-out infinite}
+@keyframes zfloat{50%{transform:translate(40px,26px) scale(1.12)}}
+.btn,.zbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:14px;font-weight:800;font-size:1.02rem;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s;background:linear-gradient(120deg,var(--zacc),var(--zacc2))!important;color:#fff!important;box-shadow:0 10px 30px rgba(108,92,255,.35)}
+.btn:hover,.zbtn:hover{transform:translateY(-2px)}
+.btn-ghost,.btn-secondary,.btn.secondary,.zbtn-ghost{background:transparent!important;color:var(--ztext)!important;border:2px solid var(--zline)!important;box-shadow:none}
+.btn-ghost:hover,.btn-secondary:hover{border-color:var(--zacc)!important}
+section{padding:clamp(44px,7vw,80px) 20px;max-width:1100px;margin:0 auto}
+.cards,.projects,.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card,.project,.project-card{background:var(--zcard)!important;border:1px solid var(--zline)!important;border-radius:var(--zr)!important;padding:22px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover,.project:hover,.project-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45);border-color:rgba(108,92,255,.6)!important}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(108,92,255,.16);color:#c3b8ff;border:1px solid rgba(108,92,255,.35);margin:0 0 10px}
+.chips,.skills,.badges{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chip,.skill,.badge{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:rgba(47,123,255,.12);border:1px solid var(--zline);font-weight:700;font-size:.9rem;color:#dbe6ff}
+.contact-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.contact-card{display:flex;align-items:center;gap:12px;padding:18px;border-radius:var(--zr);background:var(--zcard);border:1px solid var(--zline);text-decoration:none;transition:transform .2s,border-color .2s}
+.contact-card:hover{transform:translateY(-3px);border-color:var(--zacc)}
+.contact-card svg{width:22px;height:22px;flex:0 0 22px;stroke:var(--zacc2);fill:none;stroke-width:2}
+.reveal:not(.in):not(.active){opacity:0;transform:translateY(18px)}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.reveal.in,.reveal.active{opacity:1;transform:none}
+footer{border-top:1px solid var(--zline);padding:26px 20px;text-align:center;color:var(--zmuted)}
+@media(max-width:640px){.hero-visual{height:170px}.btn,.zbtn{width:100%}}
+</style>
+<style>.zh-wrap{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.zh-logo{font-weight:900;font-size:1.15rem;letter-spacing:.5px;background:linear-gradient(100deg,#b9a8ff,#6fb0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.site-header nav a{text-decoration:none;color:#c9d6ef;font-weight:700;font-size:.95rem}.site-header nav a:hover{color:#fff}</style>
+</head>
+<body>
+
+<header class="site-header reveal">
+    <div class="container">
+        <div class="logo">ZERO</div>
+        <nav>
+            <a href="#about">من إحنا</a>
+            <a href="#services">خدماتنا</a>
+            <a href="#stats">أرقامنا</a>
+            <a href="#contact">تواصل معنا</a>
+        </nav>
+    </div>
+</header>
+
+<section class="hero reveal">
+    <div class="container">
+        <h1 class="hero-title">ZERO</h1>
+        <p class="hero-sub">خدمة بجودة واهتمام، وكل التفاصيل معمولة عشان تريحك.</p>
+        <div class="hero-actions">
+            <a class="btn btn-primary">اطلب دلوقتي</a>
+            <a class="btn btn-ghost">اعرف أكتر</a>
+        </div>
+    </div>
+    <div class="hero-visual">
+        <span class="blob"></span>
+    </div>
+</section>
+
+<section id="about" class="reveal">
+    <div class="container">
+        <h2 class="hero-title" style="font-size:clamp(2rem,5vw,3rem);text-align:center;">من إحنا</h2>
+        <p class="hero-sub" style="text-align:center;max-width:800px;margin:auto;">
+            ZERO بنشتغل باهتمام بالتفاصيل وبنحط رضا العميل أول حاجة. فريق صغير بس بيحب شغله، وبيتعامل مع كل طلب كأنه أول طلب.
+        </p>
+    </div>
+</section>
+
+<section id="services" class="reveal">
+    <div class="container">
+        <h2 class="hero-title" style="font-size:clamp(2rem,5vw,3rem);text-align:center;">خدماتنا</h2>
+        <div class="cards">
+            <article class="card">
+                <span class="tag">سريعة</span>
+                <h3 style="font-size:clamp(1.2rem,3vw,1.5rem);margin-bottom:.5rem;">خدمة سريعة</h3>
+                <p>تسليم في الوقت المتفق عليه، ومن غير مفاجآت.</p>
+            </article>
+            <article class="card">
+                <span class="tag">ضمان</span>
+                <h3 style="font-size:clamp(1.2rem,3vw,1.5rem);margin-bottom:.5rem;">جودة مضمونة</h3>
+                <p>مراجعة على كل تفصيلة قبل التسليم.</p>
+            </article>
+            <article class="card">
+                <span class="tag">شفافية</span>
+                <h3 style="font-size:clamp(1.2rem,3vw,1.5rem);margin-bottom:.5rem;">أسعار واضحة</h3>
+                <p>السعر معروف من الأول، ومن غير إضافات مخفية.</p>
+            </article>
+            <article class="card">
+                <span class="tag">دعم</span>
+                <h3 style="font-size:clamp(1.2rem,3vw,1.5rem);margin-bottom:.5rem;">متابعة بعد الخدمة</h3>
+                <p>بنفضل معاك لو حصل أي حاجة بعد التسليم.</p>
+            </article>
+        </div>
+    </div>
+</section>
+
+<section id="stats" class="reveal">
+    <div class="container">
+        <h2 class="hero-title" style="font-size:clamp(2rem,5vw,3rem);text-align:center;">أرقامنا</h2>
+        <ul class="chips" style="justify-content:center;">
+            <li class="chip">+500 عميل</li>
+            <li class="chip">4.9 تقييم</li>
+            <li class="chip">7 سنين خبرة</li>
+            <li class="chip">رد خلال ساعة</li>
+        </ul>
+    </div>
+</section>
+
+<section id="contact" class="reveal">
+    <div class="container">
+        <h2 class="hero-title" style="font-size:clamp(2rem,5vw,3rem);text-align:center;">ت
+<section id="contact" class="reveal">
+    <div class="container">
+        <h2 class="hero-title" style="font-size:clamp(2rem,5vw,3rem);text-align:center;">تواصل معنا</h2>
+        <div class="contact-grid">
+            <a href="#" class="contact-card reveal">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M22 2L11 13"></path>
+                    <path d="M22 2L15 22L11 13L2 9L22 2Z"></path>
+                </svg>
+                <span>هاتف: 0100 123 4567</span>
+            </a>
+            <a href="#" class="contact-card reveal">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M4 4h16v16H4z"></path>
+                    <polyline points="22,6 12,13 2,6"></polyline>
+                </svg>
+                <span>ايميل: info@zero.com</span>
+            </a>
+            <a href="#" class="contact-card reveal">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 6-9 13-9 13s-9-7-9-13a9 9 0 1 1 18 0z"></path>
+                    <circle cx="12" cy="10" r="3"></circle>
+                </svg>
+                <span>واتسآب: 0100 123 4567</span>
+            </a>
+            <a href="#" class="contact-card reveal">
+                <svg width="48" height="48" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M21 10c0 6-9 13-9 13s-9-7-9-13a9 9 0 1 1 18 0z"></path>
+                    <path d="M12 2v20"></path>
+                </svg>
+                <span>العنوان: شارع النموذج، القاهرة</span>
+            </a>
+        </div>
+    </div>
+</section>
+
+<footer class="site-footer">
+    <div class="container">
+        <p>© 2026 ZERO — كل الحقوق محفوظة.</p>
+    </div>
+</footer>
+
+<style>
+    :root {
+        --bg:#0b0f1a;
+        --card:#121b2e;
+        --border:#22304d;
+        --text:#e9efff;
+        --text-sec:#a3b3d0;
+        --accent:#6c5cff;
+        --accent2:#2f7bff;
+        --font-primary:'Cairo',sans-serif;
+    }
+    *,::before,::after{box-sizing:border-box;margin:0;padding:0;}
+    html{font-size:16px;}
+    body{
+        background:var(--bg);
+        color:var(--text);
+        font-family:var(--font-primary);
+        direction:rtl;
+        line-height:1.6;
+    }
+    a{text-decoration:none;color:inherit;}
+    .container{
+        max-width:1200px;
+        margin:auto;
+        padding:0 1rem;
+    }
+    .site-header{
+        position:sticky;
+        top:0;
+        backdrop-filter:blur(14px);
+        background:rgba(11,15,26,.72);
+        border-bottom:1px solid var(--border);
+        display:flex;
+        align-items:center;
+        justify-content:space-between;
+        padding:0.75rem 1rem;
+        z-index:10;
+    }
+    .site-header .logo{font-weight:900;font-size:clamp(1.2rem,3vw,2rem);color:var(--accent);}
+    .site-header nav a{
+        margin:0 0.5rem;
+        font-weight:600;
+        transition:color .3s;
+    }
+    .site-header nav a:hover{color:var(--accent);}
+    .hero{
+        display:flex;
+        flex-direction:column;
+        align-items:center;
+        text-align:center;
+        padding:4rem 1rem;
+        background:linear-gradient(135deg,var(--accent),var(--accent2));
+        -webkit-background-clip:text;
+        background-clip:text;
+        color:transparent;
+        position:relative;
+    }
+    .hero-title{
+        font-weight:900;
+        font-size:clamp(2.5rem,8vw,5rem);
+        background:linear-gradient(135deg,var(--accent),var(--accent2));
+        -webkit-background-clip:text;
+        background-clip:text;
+        color:transparent;
+    }
+    .hero-sub{
+        font-size:clamp(1rem,2.5vw,1.5rem);
+        color:var(--text-sec);
+        margin:1rem 0;
+    }
+    .hero-actions{
+        display:flex;
+        gap:1rem;
+        flex-wrap:wrap;
+        justify-content:center;
+    }
+    .btn{
+        padding:0.75rem 1.5rem;
+        border-radius:0.5rem;
+        font-weight:600;
+        transition:all .3s;
+        display:inline-block;
+    }
+    .btn-primary{
+        background:var(--accent);
+        color:#fff;
+    }
+    .btn-primary:hover{
+        background:var(--accent2);
+    }
+    .btn-ghost{
+        border:2px solid var(--accent);
+        color:var(--accent);
+    }
+    .btn-ghost:hover{
+        background:rgba(108,92,255,.1);
+    }
+    .hero-visual{
+        position:absolute;
+        inset:0;
+        overflow:hidden;
+        pointer-events:none;
+    }
+    .blob{
+        position:absolute;
+        width:30rem;
+        height:30rem;
+        background:radial-gradient(circle at 50% 50%,var(--accent2),transparent);
+        border-radius:50%;
+        top:50%;
+        left:50%;
+        transform:translate(-50%,-50%) rotate(0deg);
+        animation:blobMove 12s infinite ease-in-out;
+    }
+    @keyframes blobMove{
+        0%,100%{transform:translate(-50%,-50%) rotate(0deg);}
+        33%{transform:translate(-45%,-55%) rotate(20deg);}
+        66%{transform:translate(-55%,-45%) rotate(-20deg);}
+    }
+    .cards{
+        display:grid;
+        grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+        gap:1.5rem;
+        padding:2rem 0;
+    }
+    .card{
+        background:var(--card);
+        border:1px solid var(--border);
+        border-radius:0.75rem;
+        padding:1.5rem;
+        transition:transform .3s,box-shadow .3s;
+        position:relative;
+        overflow:hidden;
+    }
+    .card:hover{
+        transform:translateY(-0.5rem);
+        box-shadow:0 0.5rem 1rem rgba(0,0,0,0.5);
+    }
+    .tag{
+        position:absolute;
+        top:0.75rem;
+        right:0.75rem;
+        background:var(--accent);
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<title>ZERO - متجر ملابس صغير</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;900&display=swap" rel="stylesheet">
+<style>
+:root{
+    --bg:#0b0f1a;
+    --card:#121b2e;
+    --border:#22304d;
+    --text:#e9efff;
+    --text-secondary:#a3b3d0;
+    --accent:#6c5cff;
+    --accent2:#2f7bff;
+}
+*{
+    box-sizing:border-box;
+    margin:0;
+    padding:0;
+}
+body{
+    font-family:'Cairo',sans-serif;
+    background:var(--bg);
+    color:var(--text);
+    line-height:1.6;
+}
+a{
+    color:inherit;
+    text-decoration:none;
+}
+header.site-header{
+    position:sticky;
+    top:0;
+    backdrop-filter:blur(14px);
+    background:rgba(11,15,26,.72);
+    border-bottom:1px solid var(--border);
+    padding:1rem 2rem;
+    display:flex;
+    align-items:center;
+    justify-content:space-between;
+    z-index:10;
+}
+header .logo{
+    font-size:clamp(1.2rem,2.5vw,2rem);
+    font-weight:900;
+    color:var(--accent);
+}
+nav{
+    display:flex;
+    gap:2rem;
+}
+nav a{
+    font-size:clamp(0.9rem,1.5vw,1rem);
+    font-weight:600;
+    color:var(--text);
+    position:relative;
+}
+nav a::after{
+    content:"";
+    position:absolute;
+    left:0;
+    bottom:-3px;
+    width:0;
+    height:2px;
+    background:var(--accent);
+    transition:width .3s;
+}
+nav a:hover::after{
+    width:100%;
+}
+section.hero{
+    text-align:center;
+    padding:4rem 2rem;
+    position:relative;
+    overflow:hidden;
+}
+.hero-title{
+    font-size:clamp(2.5rem,5vw,4rem);
+    font-weight:900;
+    background:linear-gradient(90deg,var(--accent),var(--accent2));
+    -webkit-background-clip:text;
+    color:transparent;
+    margin-bottom:1rem;
+}
+.hero-sub{
+    font-size:clamp(1rem,2vw,1.3rem);
+    color:var(--text-secondary);
+    margin-bottom:2rem;
+}
+.hero-actions{
+    display:flex;
+    justify-content:center;
+    gap:1rem;
+    flex-wrap:wrap;
+}
+.btn{
+    display:inline-block;
+    padding:.75rem 1.5rem;
+    border-radius:0.5rem;
+    font-weight:600;
+    font-size:clamp(0.9rem,1.5vw,1rem);
+    transition:background .3s,color .3s,border-color .3s;
+}
+.btn-primary{
+    background:var(--accent);
+    color:#fff;
+    border:none;
+}
+.btn-primary:hover{
+    background:#5a4edc;
+}
+.btn-ghost{
+    border:2px solid var(--accent);
+    color:var(--accent);
+    background:transparent;
+}
+.btn-ghost:hover{
+    background:rgba(108,92,255,.1);
+}
+.hero-visual{
+    position:absolute;
+    inset:0;
+    pointer-events:none;
+    overflow:hidden;
+}
+.hero-visual .blob{
+    width:350px;
+    height:350px;
+    background:linear-gradient(135deg,var(--accent),var(--accent2));
+    border-radius:50%;
+    position:absolute;
+    top:50%;
+    left:50%;
+    transform:translate(-50%,-50%);
+    animation:blob 12s infinite;
+    opacity:.2;
+}
+@keyframes blob{
+    0%{transform:translate(-50%,-50%) rotate(0deg) scale(1);}
+    33%{transform:translate(-60%,-40%) rotate(20deg) scale(1.1);}
+    66%{transform:translate(-40%,-60%) rotate(-20deg) scale(0.9);}
+    100%{transform:translate(-50%,-50%) rotate(0deg) scale(1);}
+}
+section{
+    padding:2rem;
+}
+h2{
+    font-size:clamp(1.8rem,3vw,2.5rem);
+    font-weight:700;
+    margin-bottom:1rem;
+    color:var(--accent);
+    text-align:center;
+}
+p{
+    font-size:clamp(1rem,2vw,1.2rem);
+    color:var(--text-secondary);
+    max-width:800px;
+    margin:auto;
+}
+.cards{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(260px,1fr));
+    gap:1.5rem;
+    padding:2rem 0;
+}
+.card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:0.75rem;
+    padding:1.5rem;
+    transition:transform .3s,box-shadow .3s;
+    position:relative;
+    overflow:hidden;
+}
+.card:hover{
+    transform:translateY(-0.5rem);
+    box-shadow:0 0.5rem 1rem rgba(0,0,0,0.5);
+}
+.tag{
+    position:absolute;
+    top:0.75rem;
+    right:0.75rem;
+    background:var(--accent);
+    color:#fff;
+    font-size:0.75rem;
+    padding:0.25rem 0.5rem;
+    border-radius:0.5rem;
+}
+.chips{
+    display:flex;
+    flex-wrap:wrap;
+    gap:0.5rem;
+    list-style:none;
+    padding:0;
+    margin:1rem 0;
+    justify-content:center;
+}
+.chip{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:1rem;
+    padding:0.4rem 0.8rem;
+    font-size:0.85rem;
+    color:var(--text);
+}
+.contact-grid{
+    display:grid;
+    grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+    gap:1.5rem;
+    margin:2rem 0;
+}
+.contact-card{
+    background:var(--card);
+    border:1px solid var(--border);
+    border-radius:0.75rem;
+    padding:1rem;
+    display:flex;
+    align-items:center;
+    gap:0.75rem;
+    transition:transform .3s;
+}
+.contact-card:hover{
+    transform:translateY(-0.3rem);
+}
+.contact-card svg{
+    width:1.5rem;
+    height:1.5rem;
+    fill:var(--accent);
+    flex-shrink:0;
+}
+footer{
+    text-align:center;
+    padding:2rem;
+    font-size:0.9rem;
+    color:var(--text-secondary);
+    border-top:1px solid var(--border);
+}
+.reveal{
+    opacity:0;
+    transform:translateY(20px);
+    transition:opacity .6s ease-out,transform .6s ease-out;
+}
+.reveal.in{
+    opacity:1;
+    transform:none;
+}
+</style>
+</head>
+<body>
+<header class="site-header">
+    <div class="logo">ZERO</div>
+    <nav>
+<script id="zero-reveal">(function(){var els=[].slice.call(document.querySelectorAll(".reveal,section,article,.card"));function show(e){e.classList.add("reveal","in")}if(!("IntersectionObserver"in window)){els.forEach(show);return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){e.classList.add("reveal");io.observe(e)});setTimeout(function(){els.forEach(function(e){if(!e.classList.contains("in"))e.classList.add("in")})},1500)})();</script>
+</body>
+</html>
+</style>
