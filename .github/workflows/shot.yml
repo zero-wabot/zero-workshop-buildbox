@@ -1,0 +1,27 @@
+name: shot
+on:
+  repository_dispatch:
+    types: [shot]
+permissions:
+  contents: write
+jobs:
+  shot:
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '20'
+      - name: install playwright
+        run: npm i -D playwright@1.47.2 && npx playwright install --with-deps chromium
+      - name: shoot
+        run: node shot.mjs "${{ github.event.client_payload.url }}" "${{ github.event.client_payload.nonce }}"
+      - name: commit shot
+        run: |
+          git config user.name zero-bot
+          git config user.email bot@zero-wabot.local
+          mkdir -p shots
+          git add shots -A
+          git commit -m "shot ${{ github.event.client_payload.nonce }}" || true
+          git push || true
