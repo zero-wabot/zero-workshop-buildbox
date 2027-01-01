@@ -1,0 +1,11 @@
+import { chromium } from 'playwright';
+const url = process.argv[2];
+const nonce = (process.argv[3] || 'x').replace(/[^a-z0-9]/gi, '');
+const b = await chromium.launch();
+const p = await b.newPage({ viewport: { width: 1280, height: 900 } });
+const t0 = Date.now();
+await p.goto(url, { waitUntil: 'load', timeout: 45000 }).catch(() => {});
+await p.waitForTimeout(2500);
+await p.screenshot({ path: 'shots/' + nonce + '.png', fullPage: false });
+console.log(JSON.stringify({ url, nonce, ms: Date.now() - t0, title: await p.title() }));
+await b.close();
