@@ -1,0 +1,466 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ZERO - متجر ملابس صغير</title>
+<link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+<link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" rel="stylesheet">
+<link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+<style>
+    body{font-family:'Cairo',sans-serif;background:#f9f9f9;color:#333;}
+    .hero{background:url('https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=1400&q=80') center/cover no-repeat; color:#fff; text-align:center; padding:120px 0;}
+    .hero h1{font-size:3rem;font-weight:700;}
+    .hero p{font-size:1.2rem;margin:20px 0;}
+    .btn-primary{background:#0d6efd;border:none;}
+    .section-title{border-bottom:2px solid #0d6efd;padding-bottom:5px;margin-bottom:30px;font-weight:600;}
+    .product-card{border:none;box-shadow:0 2px 8px rgba(0,0,0,.1);transition:.3s;}
+    .product-card:hover{box-shadow:0 4px 12px rgba(0,0,0,.2);}
+    .cart-badge{background:#dc3545;color:#fff;padding:2px 6px;border-radius:50%;font-size:.75rem;position:absolute;top:-5px;left:-10px;}
+    .footer{background:#212529;color:#fff;padding:20px 0;text-align:center;font-size:.9rem;margin-top:60px;}
+    .stat-box{background:#fff;padding:20px;border-radius:8px;box-shadow:0 2px 6px rgba(0,0,0,.1);text-align:center;}
+</style>
+<style id="zero-design">
+:root{--zbg:#0b0f1a;--zcard:#121b2e;--zline:#22304d;--ztext:#e9efff;--zmuted:#a3b3d0;--zacc:#6c5cff;--zacc2:#2f7bff;--zr:18px}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{background:var(--zbg)!important;color:var(--ztext)!important;font-family:'Cairo','Segoe UI',system-ui,-apple-system,Arial,sans-serif!important;line-height:1.85;margin:0;overflow-x:hidden}
+body::before{content:"";position:fixed;inset:0;background:radial-gradient(620px 420px at 12% 0%,rgba(108,92,255,.20),transparent 62%),radial-gradient(720px 520px at 88% 8%,rgba(47,123,255,.16),transparent 62%);pointer-events:none;z-index:0}
+body>*{position:relative;z-index:1}
+h1,h2,h3{line-height:1.35;margin:0 0 .5em;font-weight:900}
+h1{font-size:clamp(2rem,5.5vw,3.6rem)}
+h2{font-size:clamp(1.45rem,3.4vw,2.2rem)}
+p{color:var(--zmuted);margin:0 0 1em}
+a{color:inherit}
+header,header.site-header,body>header{position:sticky!important;top:0;z-index:60;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);background:rgba(11,15,26,.72)!important;border-bottom:1px solid var(--zline)}
+header .nav,header nav,header ul{display:flex;gap:18px;align-items:center;flex-wrap:wrap;list-style:none;margin:0;padding:0}
+.hero{position:relative;display:flex;flex-direction:column;align-items:center;text-align:center;gap:18px;padding:clamp(56px,9vw,118px) 20px clamp(48px,7vw,90px);max-width:1100px;margin:0 auto}
+.hero h1,.hero-title{background:linear-gradient(100deg,#ffffff 8%,#b9a8ff 45%,#6fb0ff 92%);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent;color:transparent}
+.hero p,.hero-sub{max-width:56ch;margin:0;font-size:clamp(1rem,2.2vw,1.2rem)}
+.hero-actions,.hero-buttons,.hero-cta{display:flex;gap:14px;flex-wrap:wrap;justify-content:center;margin-top:8px}
+.hero-visual{position:relative;width:min(520px,92%);height:220px;margin-top:16px;border-radius:26px;overflow:hidden;border:1px solid var(--zline);background:radial-gradient(400px 200px at 30% 20%,rgba(108,92,255,.35),transparent 70%),radial-gradient(420px 220px at 75% 80%,rgba(47,123,255,.30),transparent 70%),#0d1526}
+.hero-visual::after{content:"";position:absolute;inset:0;background-image:linear-gradient(rgba(255,255,255,.06) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.06) 1px,transparent 1px);background-size:34px 34px}
+.blob{position:absolute;width:180px;height:180px;border-radius:50%;filter:blur(30px);background:linear-gradient(140deg,var(--zacc),var(--zacc2));top:22px;left:44px;animation:zfloat 7s ease-in-out infinite}
+@keyframes zfloat{50%{transform:translate(40px,26px) scale(1.12)}}
+.btn,.zbtn{display:inline-flex;align-items:center;justify-content:center;gap:8px;padding:14px 28px;border-radius:14px;font-weight:800;font-size:1.02rem;text-decoration:none;border:2px solid transparent;transition:transform .2s,box-shadow .2s,border-color .2s;background:linear-gradient(120deg,var(--zacc),var(--zacc2))!important;color:#fff!important;box-shadow:0 10px 30px rgba(108,92,255,.35)}
+.btn:hover,.zbtn:hover{transform:translateY(-2px)}
+.btn-ghost,.btn-secondary,.btn.secondary,.zbtn-ghost{background:transparent!important;color:var(--ztext)!important;border:2px solid var(--zline)!important;box-shadow:none}
+.btn-ghost:hover,.btn-secondary:hover{border-color:var(--zacc)!important}
+section{padding:clamp(44px,7vw,80px) 20px;max-width:1100px;margin:0 auto}
+.cards,.projects,.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+.card,.project,.project-card{background:var(--zcard)!important;border:1px solid var(--zline)!important;border-radius:var(--zr)!important;padding:22px;transition:transform .25s,box-shadow .25s,border-color .25s}
+.card:hover,.project:hover,.project-card:hover{transform:translateY(-6px);box-shadow:0 18px 40px rgba(0,0,0,.45);border-color:rgba(108,92,255,.6)!important}
+.tag{display:inline-block;font-size:.75rem;font-weight:700;padding:4px 10px;border-radius:999px;background:rgba(108,92,255,.16);color:#c3b8ff;border:1px solid rgba(108,92,255,.35);margin:0 0 10px}
+.chips,.skills,.badges{display:flex;flex-wrap:wrap;gap:10px;padding:0;margin:0;list-style:none}
+.chip,.skill,.badge{display:inline-flex;align-items:center;padding:9px 16px;border-radius:999px;background:rgba(47,123,255,.12);border:1px solid var(--zline);font-weight:700;font-size:.9rem;color:#dbe6ff}
+.contact-grid{display:grid;gap:14px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr))}
+.contact-card{display:flex;align-items:center;gap:12px;padding:18px;border-radius:var(--zr);background:var(--zcard);border:1px solid var(--zline);text-decoration:none;transition:transform .2s,border-color .2s}
+.contact-card:hover{transform:translateY(-3px);border-color:var(--zacc)}
+.contact-card svg{width:22px;height:22px;flex:0 0 22px;stroke:var(--zacc2);fill:none;stroke-width:2}
+.reveal:not(.in):not(.active){opacity:0;transform:translateY(18px)}
+.reveal{transition:opacity .7s ease,transform .7s ease}
+.reveal.in,.reveal.active{opacity:1;transform:none}
+footer{border-top:1px solid var(--zline);padding:26px 20px;text-align:center;color:var(--zmuted)}
+@media(max-width:640px){.hero-visual{height:170px}.btn,.zbtn{width:100%}}
+</style>
+<style>.zh-wrap{max-width:1100px;margin:0 auto;padding:12px 20px;display:flex;align-items:center;justify-content:space-between;gap:16px}.zh-logo{font-weight:900;font-size:1.15rem;letter-spacing:.5px;background:linear-gradient(100deg,#b9a8ff,#6fb0ff);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}.site-header nav a{text-decoration:none;color:#c9d6ef;font-weight:700;font-size:.95rem}.site-header nav a:hover{color:#fff}</style>
+</head>
+<body><header class="site-header"><div class="zh-wrap"><span class="zh-logo">ZERO</span><nav><a href="#about">عنّي</a><a href="#projects">مشاريع</a><a href="#skills">المهارات</a><a href="#contact">تواصل</a></nav></div></header>
+
+<!-- Header / Hero -->
+<section class="hero">
+    <div class="container">
+        <h1>ZERO</h1>
+        <p>خدمة بجودة واهتمام، وكل التفاصيل معمولة عشان تريحك.</p>
+        <button class="btn btn-primary btn-lg me-2" id="orderNowBtn"><i class="fa-solid fa-cart-shopping me-2"></i>اطلب دلوقتي</button>
+        <button class="btn btn-outline-light btn-lg" id="learnMoreBtn">اعرف أكتر</button>
+    </div>
+</section>
+
+<!-- Navigation (floating cart) -->
+<nav class="navbar navbar-light bg-light px-3 py-2 fixed-top shadow-sm" style="top:auto;bottom:0;">
+    <div class="container-fluid justify-content-end">
+        <button class="btn btn-outline-primary position-relative" id="cartBtn">
+            <i class="fa-solid fa-cart-shopping"></i>
+            <span class="cart-badge" id="cartCount">0</span>
+        </button>
+    </div>
+</nav>
+
+<!-- Products -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title text-center">منتجاتنا</h2>
+        <div class="row g-4" id="productsContainer">
+            <!-- Sample products injected by JS -->
+        </div>
+    </div>
+</section>
+
+<!-- من إحنا -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title">من إحنا</h2>
+        <p>ZERO — بنشتغل باهتمام بالتفاصيل وبنحط رضا العميل أول حاجة. فريق صغير بس بيحب شغله، وبيتعامل مع كل طلب كأنه أول طلب.</p>
+    </div>
+</section>
+
+<!-- خدماتنا -->
+<section class="py-5">
+    <div class="container">
+        <h2 class="section-title">خدماتنا</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-box h-100">
+                    <i class="fa-solid fa-bolt fa-2x mb-2 text-primary"></i>
+                    <h5 class="mt-2">خدمة سريعة</h5>
+                    <p class="small">تسليم في الوقت المتفق عليه، ومن غير مفاجآت.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-box h-100">
+                    <i class="fa-solid fa-check-circle fa-2x mb-2 text-primary"></i>
+                    <h5 class="mt-2">جودة مضمونة</h5>
+                    <p class="small">مراجعة على كل تفصيلة قبل التسليم.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-box h-100">
+                    <i class="fa-solid fa-tags fa-2x mb-2 text-primary"></i>
+                    <h5 class="mt-2">أسعار واضحة</h5>
+                    <p class="small">السعر معروف من الأول، ومن غير إضافات مخفية.</p>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="stat-box h-100">
+                    <i class="fa-solid fa-headset fa-2x mb-2 text-primary"></i>
+                    <h5 class="mt-2">متابعة بعد الخدمة</h5>
+                    <p class="small">بنفضل معاك لو حصل أي حاجة بعد التسليم.</p>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- أرقامنا -->
+<section class="py-5 bg-light">
+    <div class="container">
+        <h2 class="section-title text-center">أرقامنا</h2>
+        <div class="row g-4 text-center">
+            <div class="col-6 col-md-3">
+                <h4>+500 عميل</h4>
+            </div>
+            <div class="col-6 col-md-3">
+                <h4>4.9 تقييم</h4>
+            </div>
+            <div class="col-6 col-md-3">
+                <h4>7 سنين خبرة</h4>
+            </div>
+            <div class="col-6 col-md-3">
+                <h4>رد خلال ساعة</h4>
+            </div>
+        </div>
+    </div>
+</section>
+
+<!-- تواصل معنا -->
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="section-title">تواصل معنا</h2>
+        <p>كلمنا في أي وقت، وهنرد عليك في أسرع وقت ممكن.</p>
+        <button class="btn btn-primary" id="whatsappContact"><i class="fa-brands fa-whatsapp me-2"></i>ابدأ محادثة على واتساب</button>
+    </div>
+</section>
+
+<!-- Footer -->
+<footer class="footer">
+    © 2026 ZERO — كل الحقوق محفوظة.
+</footer>
+
+<!-- Cart Modal -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-hidden="true">
+  <div class="modal-dialog modal-dialog-centered">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title">سلة الشراء</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="إغلاق"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group mb-3" id="cartItems"></ul>
+        <div class="d-flex justify-content-between fw-bold">
+            <span>الإجمالي</span>
+            <span id="cartTotal">0 ر.س</span>
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-success" id="checkoutBtn"><i class="fa-brands fa-whatsapp me-2"></i>إرسال الطلب عبر واتساب</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+const products = [
+    {id:1, name:"قميص كاجوال", price:120, img:"https://images.unsplash.com/photo-1600180758897-6c9e527e73b9?auto=format&fit=crop&w=400&q=80"},
+    {id:2, name:"بنطال جينز", price:180, img:"https://images.unsplash.com/photo-1512436991641-6745cdb1723f?auto=format&fit=crop&w=400&q=80"},
+    {id:3, name:"فساتين صيفية", price:250, img:"https://images.unsplash.com/photo-1521334884684-d80222895322?auto=format&fit=crop&w=400&q=80"},
+    {id:4, name:"سترة شتوية", price:300, img:"https://images.unsplash.com/photo-1585046176811-6bceb87516a9?auto=format&fit=crop&w=400&q=80"}
+];
+
+let cart = [];
+
+function renderProducts(){
+    const container = document.getElementById('productsContainer');
+    products.forEach(p=>{
+        const col = document.createElement('div');
+        col.className='col-12 col-sm-6 col-lg-3';
+        col.innerHTML = `
+        <div class="card product-card h-100 text-center">
+            <img src="${p.img}" class="card-img-top" alt="${p.name}">
+            <div class="card-body d-flex flex-column">
+                <h5 class="card-title">${p.name}</h5>
+                <p class="card-text fw-bold mb-4">${p.price} ر.س</p>
+                <button class="btn btn-primary mt-auto add-to-cart" data-id="${p.id}"><i class="fa-solid fa-cart-plus me-2"></i>أضف للسلة</button>
+            </div>
+        </div>`;
+        container.appendChild(col);
+    });
+}
+
+function updateCartDisplay(){
+    document.getElementById('cartCount').innerText = cart.reduce((sum,item)=>sum+item.qty,0);
+}
+
+function addToCart(id){
+    const product = products.find(p=>p.id===id);
+    const existing = cart.find(i=>i.id===id);
+    if(existing){
+        existing.qty++;
+    }else{
+        cart.push({id:product.id, name:product.name, price:product.price, qty:1});
+    }
+    updateCartDisplay();
+}
+
+function renderCart(){
+    const list = document.getElementById('cartItems');
+    list.innerHTML='';
+    let total=0;
+    cart.forEach(item=>{
+        const li = document.createElement('li');
+        li.className='list-group-item d-flex justify-content-between align-items-center';
+        li.innerHTML = `
+            <div>
+                <strong>${item.name}</strong> <small>(×${item.qty})</small>
+            </div>
+            <span>${item.price*item.qty} ر.س</span>
+        `;
+        list.appendChild(li);
+        total+=item.price*item.qty;
+    });
+    document.getElementById('cartTotal').innerText = total + ' ر.س';
+}
+
+function generateWhatsAppMessage(){
+    if(cart.length===0) return '';
+    let msg = 'طلب ملابس من ZERO:%0A%0A';
+    cart.forEach(i=>{
+        msg+=`- ${i.name} ×${i.qty} = ${i.price*i.qty} ر.س%0A`;
+    });
+    const total = cart.reduce((s,i)=>s+i.price*i.qty,0);
+    msg+=`%0Aالإجمالي: ${total} ر.س`;
+    return encode
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>ZERO - متجر ملابس صغير</title>
+    <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.rtl.min.css" rel="stylesheet">
+    <style>
+        body{font-family:'Cairo',sans-serif;background:#f9f9f9;color:#333;}
+        .navbar{background:#fff;box-shadow:0 2px 4px rgba(0,0,0,.05);}
+        .hero{background:url('https://images.unsplash.com/photo-1520931769924-7a6f2e2a4cf6?auto=format&fit=crop&w=1500&q=80') center/cover no-repeat;min-height:80vh;display:flex;align-items:center;color:#fff;text-shadow:0 1px 3px rgba(0,0,0,.6);}
+        .hero h1{font-size:3.5rem;font-weight:700;}
+        .hero p{font-size:1.2rem;margin-top:1rem;}
+        .service-card{border:none;transition:transform .2s;}
+        .service-card:hover{transform:translateY(-5px);box-shadow:0 4px 12px rgba(0,0,0,.1);}
+        .counter span{font-size:2rem;font-weight:600;color:#0d6efd;}
+        .footer{background:#343a40;color:#fff;padding:2rem 0;text-align:center;}
+        .cart-btn{position:fixed;bottom:1.5rem;left:1.5rem;background:#0d6efd;color:#fff;border:none;border-radius:50%;width:60px;height:60px;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.2);z-index:1050;}
+        .cart-badge{position:absolute;top:-5px;right:-5px;background:#dc3545;color:#fff;border-radius:50%;padding:2px 6px;font-size:0.75rem;}
+        .modal-body{max-height:60vh;overflow-y:auto;}
+        .disabled{pointer-events:none;opacity:.6;}
+    </style>
+</head>
+<body>
+
+<nav class="navbar navbar-expand-lg py-3">
+    <div class="container-fluid">
+        <a class="navbar-brand fw-bold" href="#">ZERO</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navmenu">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="navmenu">
+            <ul class="navbar-nav ms-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link active" href="#hero">الرئيسية</a></li>
+                <li class="nav-item"><a class="nav-link" href="#about">من إحنا</a></li>
+                <li class="nav-item"><a class="nav-link" href="#services">خدماتنا</a></li>
+                <li class="nav-item"><a class="nav-link" href="#contact">تواصل معنا</a></li>
+            </ul>
+        </div>
+    </div>
+</nav>
+
+<section id="hero" class="hero d-flex justify-content-center text-center">
+    <div class="container">
+        <h1 class="mb-3">ZERO</h1>
+        <p>خدمة بجودة واهتمام، وكل التفاصيل معمولة عشان تريحك.</p>
+        <div class="d-grid gap-3 d-sm-flex justify-content-center mt-4">
+            <button class="btn btn-primary btn-lg px-4" data-bs-toggle="modal" data-bs-target="#productsModal">اطلب دلوقتي</button>
+            <a href="#about" class="btn btn-outline-light btn-lg px-4">اعرف أكتر</a>
+        </div>
+    </div>
+</section>
+
+<section id="about" class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">من إحنا</h2>
+        <p class="lead text-center">ZERO — بنشتغل باهتمام بالتفاصيل وبنحط رضا العميل أول حاجة. فريق صغير بس بيحب شغله، وبيتعامل مع كل طلب كأنه أول طلب.</p>
+    </div>
+</section>
+
+<section id="services" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">خدماتنا</h2>
+        <div class="row g-4">
+            <div class="col-md-6 col-lg-3">
+                <div class="card service-card h-100 text-center p-3 bg-white">
+                    <div class="card-body">
+                        <h5 class="card-title">خدمة سريعة</h5>
+                        <p class="card-text">تسليم في الوقت المتفق عليه، ومن غير مفاجآت.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card service-card h-100 text-center p-3 bg-white">
+                    <div class="card-body">
+                        <h5 class="card-title">جودة مضمونة</h5>
+                        <p class="card-text">مراجعة على كل تفصيلة قبل التسليم.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card service-card h-100 text-center p-3 bg-white">
+                    <div class="card-body">
+                        <h5 class="card-title">أسعار واضحة</h5>
+                        <p class="card-text">السعر معروف من الأول، ومن غير إضافات مخفية.</p>
+                    </div>
+                </div>
+            </div>
+            <div class="col-md-6 col-lg-3">
+                <div class="card service-card h-100 text-center p-3 bg-white">
+                    <div class="card-body">
+                        <h5 class="card-title">متابعة بعد الخدمة</h5>
+                        <p class="card-text">بنفضل معاك لو حصل أي حاجة بعد التسليم.</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="py-5 bg-white">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">أرقامنا</h2>
+        <div class="row text-center counter">
+            <div class="col-6 col-md-3 mb-3">
+                <span>+500</span><br><small>عميل</small>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <span>4.9</span><br><small>تقييم</small>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <span>7</span><br><small>سنين خبرة</small>
+            </div>
+            <div class="col-6 col-md-3 mb-3">
+                <span>رد خلال ساعة</span><br><small>دعم</small>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section id="contact" class="py-5 bg-light">
+    <div class="container">
+        <h2 class="text-center mb-4 fw-bold">تواصل معنا</h2>
+        <p class="lead text-center">كلمنا في أي وقت، وهنرد عليك في أسرع وقت ممكن.</p>
+        <div class="d-flex justify-content-center">
+            <a href="https://wa.me/20123456789" target="_blank" class="btn btn-success btn-lg">دردشة واتساب</a>
+        </div>
+    </div>
+</section>
+
+<footer class="footer mt-5">
+    <div class="container">
+        <p class="mb-0">© 2026 ZERO — كل الحقوق محفوظة.</p>
+    </div>
+</footer>
+
+<button id="cartToggle" class="cart-btn" data-bs-toggle="modal" data-bs-target="#cartModal">
+    <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="currentColor" class="bi bi-bag" viewBox="0 0 16 16">
+        <path d="M8 1a2 2 0 0 0-2 2v1H5.5A1.5 1.5 0 0 0 4 5.5v8A1.5 1.5 0 0 0 5.5 15h5A1.5 1.5 0 0 0 12 13.5v-8A1.5 1.5 0 0 0 10.5 4H10V3a2 2 0 0 0-2-2zM6 3a1 1 0 0 1 2 0v1H6V3z"/>
+    </svg>
+    <span id="cartCount" class="cart-badge">0</span>
+</button>
+
+<!-- Products Modal -->
+<div class="modal fade" id="productsModal" tabindex="-1" aria-labelledby="productsModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="productsModalLabel">اختيار المنتجات</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <div class="row g-4" id="productList">
+          <!-- منتجات ستهوناً بواسطة JS -->
+        </div>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-primary" data-bs-dismiss="modal" data-bs-toggle="modal" data-bs-target="#cartModal">الانتقال للسلة</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- Cart Modal -->
+<div class="modal fade" id="cartModal" tabindex="-1" aria-labelledby="cartModalLabel" aria-hidden="true">
+  <div class="modal-dialog modal-lg modal-dialog-scrollable">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h5 class="modal-title fw-bold" id="cartModalLabel">سلة الطلب</h5>
+        <button type="button" class="btn-close" data-bs-dismiss="modal"></button>
+      </div>
+      <div class="modal-body">
+        <ul class="list-group mb-3" id="cartItems"></ul>
+        <div class="d-flex justify-content-between fw-bold">
+            <span>الإجمالي:</span>
+            <span id="cartTotal">0 ر.س</span>
+        </div>
+      </div>
+      <div class="modal-footer d-flex justify-content-between">
+        <button class="btn btn-outline-secondary" data-bs-dismiss="modal">متابعة التسوق</button>
+        <a id="whatsappLink" href="#" target="_blank" class="btn btn-success disabled">إرسال الطلب عبر واتساب</a>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+</script>
+<script id="zero-reveal">(function(){var els=[].slice.call(document.querySelectorAll(".reveal,section,article,.card"));function show(e){e.classList.add("reveal","in")}if(!("IntersectionObserver"in window)){els.forEach(show);return;}var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}})},{threshold:.12});els.forEach(function(e){e.classList.add("reveal");io.observe(e)});setTimeout(function(){els.forEach(function(e){if(!e.classList.contains("in"))e.classList.add("in")})},1500)})();</script>
+</body>
+</html>
+</script>
